@@ -35,7 +35,7 @@ if (!isset($config['downloady']['enable'])) header("Location:dly-config.php");
 require_once("auth.inc");
 require_once("downloady.php");
 
-bindtextdomain("nas4free", "/usr/local/share/locale-dly");
+bindtextdomain("xigmanas", "/usr/local/share/locale-dly");
 $pgtitle = array(gettext("Extensions"), gettext("Downloady")." ".$config['downloady']['version']);
 
 $html_header = array(
@@ -118,16 +118,16 @@ else $button_add_download = gettext("Download");
 
 $test_filename = "{$config['downloady']['rootfolder']}version_server.txt";
 if (!is_file($test_filename) || filemtime($test_filename) < time() - 86400) {	// test if file exists or is older than 24 hours
-	$return_val = mwexec("fetch -o {$test_filename} https://raw.github.com/crestAT/nas4free-downloady/master/downloady/version.txt", false);
+	$return_val = mwexec("fetch -o {$test_filename} https://raw.githubusercontent.com/doktornotor/xigmasnas-downloady-extension/refs/heads/master/downloady/version.txt", false);
 	if ($return_val == 0) {
 	    $server_version = exec("cat {$test_filename}");
 	    if ($server_version != $config['downloady']['version']) { $savemsg = sprintf(gettext("New extension version %s available, push '%s' button to install the new version!"), $server_version, gettext("Update Extension")); }
 	}
 }	//EOversion-check
 
-bindtextdomain("nas4free", "/usr/local/share/locale");                  // to get the right main menu language
+bindtextdomain("xigmanas", "/usr/local/share/locale");                  // to get the right main menu language
 include("fbegin.inc");
-bindtextdomain("nas4free", "/usr/local/share/locale-dly"); ?>
+bindtextdomain("xigmanas", "/usr/local/share/locale-dly"); ?>
 <form action="dly-status.php" method="post" name="iform" id="iform">
     <table width="100%" border="0" cellpadding="0" cellspacing="0">
     	<tr><td class="tabnavtbl">
@@ -262,8 +262,8 @@ bindtextdomain("nas4free", "/usr/local/share/locale-dly"); ?>
                     <tr>
                     	<td class="background"><br />
                     		<div style="width: 100%; text-align: center;" class="small">Downloady - PHP Download Manager - By CyberLeo |&nbsp;
-                    			<a href="http://www.cyberleo.net/cyberleo/Projects/">cyberLeo Projects</a>&nbsp;|&nbsp;modified &amp; extended by crest |&nbsp;
-                    			<a href="https://github.com/crestAT/nas4free-downloady">nas4free-downloady</a>
+                    			<a href="http://www.cyberleo.net/cyberleo/Projects/">cyberLeo Projects</a>&nbsp;|&nbsp;modified &amp; extended by <a href="https://github.com/crestAT/nas4free-downloady">crestAT</a>&nbsp;|&nbsp;
+                    			<a href="https://github.com/doktornotor/xigmasnas-downloady-extension">xigmasnas-downloady-extension</a>&nbsp;|&nbsp;
                     		</div>
                         </td>
                     </tr>
