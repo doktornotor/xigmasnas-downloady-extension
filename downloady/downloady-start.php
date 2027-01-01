@@ -1,6 +1,6 @@
 <?php
 /*
-    downloady-start.php 
+    downloady-start.php
 
     Copyright (c) 2015 - 2017 Andreas Schmidhuber
     All rights reserved.
@@ -29,28 +29,30 @@
     of the authors and should not be interpreted as representing official policies,
     either expressed or implied, of the FreeBSD Project.
 */
-require_once("config.inc");
+require_once 'config.inc';
+require_once 'util.inc';
 
-$extension_dir = "/usr/local/www"; 
-if (!is_dir($extension_dir)) { mwexec("mkdir -p {$extension_dir}", true); }
+$extension_dir = "/usr/local/www";
+$arch = "x64";
 
-$arch = $g['arch'];
-if ($arch == "i386") $arch = "x86";
-elseif ($arch == "amd64") $arch = "x64";  
-
-mwexec("cp -R {$config['downloady']['rootfolder']}ext/* {$extension_dir}/", true);          // copy extension
-mwexec("cp -R {$config['downloady']['rootfolder']}{$arch}/local/* /usr/local/", true);      // copy wget binaries      
-if (!is_link("/usr/local/share/locale-dly")) mwexec("ln -s {$config['downloady']['rootfolder']}locale-dly /usr/local/share/", true);     // create link to languages
-// for N4F 11.x series
-if (is_file("/usr/lib/libssl.so.8")) mwexec("ln -sf /usr/lib/libssl.so.8 /usr/lib/libssl.so.7", true);
-if (is_file("/lib/libcrypto.so.8")) mwexec("ln -sf /lib/libcrypto.so.8 /usr/lib/libcrypto.so.7", true);
-
-if (isset($config['downloady']['enable'])) {
-	if (isset($config['downloady']['resume']) || isset($config['downloady']['enable_schedule'])) { 
-        require_once("{$extension_dir}/downloady.php");
-        if (isset($config['downloady']['full_bandwidth'])) $ratelimit = 0;
-        $d = new downloady($dest, $ratelimit);
-        $d->StartAll();
-    }
+// link wwwroot files
+foreach (glob(__DIR__ . '/ext/*.{inc,php}', \GLOB_BRACE) as $a_file) {
+    $a_link = "{$extension_dir}/" . basename($a_file);
+    if (!is_link("{$a_link}")):
+        symlink($a_file, $a_link);
+    endif;
 }
+
+if (!is_link("{$extension_dir}/ext/downloady")) mwexec("ln -sf {$config['downloady']['rootfolder']}ext/ext/downloady {$extension_dir}/ext/downloady", true);    // link extension
+if (!is_file("/usr/local/bin/wget")) mwexec("ln -s {$config['downloady']['rootfolder']}{$arch}/local/bin/wget /usr/local/bin/wget", true);      // link wget binary if missing
+if (!is_link("/usr/local/share/locale-dly")) mwexec("ln -s {$config['downloady']['rootfolder']}locale-dly /usr/local/share/locale-dly", true);  // link languages
+
+if (isset($config['downloady']['enable'])):
+        if (isset($config['downloady']['resume']) || isset($config['downloady']['enable_schedule'])):
+            require_once __DIR__ . '/ext/downloady.php';
+            if (isset($config['downloady']['full_bandwidth'])) $ratelimit = 0;
+            $d = new downloady($dest, $ratelimit);
+            $d->StartAll();
+        endif;
+endif;
 ?>
