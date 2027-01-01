@@ -1,4 +1,8 @@
-Downloady
+XigmaNAS Downloady Extension
 ---------
 
-Please visit the NAS4Free forum for full description and installation guide -> <a href="http://forums.nas4free.org/viewtopic.php?f=71&t=11719#p73327">Downloady</a>
+Simple GUI download manager extension using wget on XigmaNAS.
+
+Please visit the XigmaNAS forum for discussion. -> <a href="https://www.xigmanas.com/forums/viewtopic.php?t=814">XigmaNAS Downloady extension</a>
+
+Issues should be reported here on GitHub.
