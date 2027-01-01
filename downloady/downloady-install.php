@@ -30,7 +30,7 @@
     either expressed or implied, of the FreeBSD Project.
 */
 // extension version
-$v = "v0.1.1";
+$v = "v0.2.0";
 $appname = "Downloady";
 $config_appname = "downloady";
 
@@ -52,8 +52,8 @@ $return_val = mwexec("fetch -vo {$install_dir}master.zip 'https://github.com/dok
 if ($return_val == 0) {
     $return_val = mwexec("tar -xf {$install_dir}master.zip -C {$install_dir} --exclude='.git*' --strip-components 2", true);
     if ($return_val == 0) {
-        exec("rm {$install_dir}master.zip");
-        // exec("chmod -R 775 {$install_dir}");
+        mwexec("rm -f {$install_dir}master.zip");
+        mwexec("chmod -R 755 {$install_dir}x64");    // make wget executable
         if (is_file("{$install_dir}version.txt")) { $file_version = exec("cat {$install_dir}version.txt"); }
         else { $file_version = "n/a"; }
         $savemsg = sprintf(gettext("Update to version %s completed!"), $file_version);
