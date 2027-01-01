@@ -1,4 +1,13 @@
 ﻿Version Date        Description
+0.2.0   2027.01.02  C: Remove support for obsolete arches (x86, RPi)
+                    C: Replace the bundled wget binary with wget-1.25.0_1 from FreeBSD 14.5
+                    C: Updates obsolete NAS4Free references to XigmaNAS
+                    C: Update the URLs to point to the new, forked GitHub repository
+                    F: Remove obsolete hacks and clean up the startup / shutdown scripts
+                    F: Startup script no longer copies files, only creates needed symlinks
+                    F: Shutdown script now properly cleans up the created symlinks
+                    F: Install / upgrade and update checks now properly verify SSL certificates.
+                    F: Permissions are sanitized, no longer using recursive 775 chmod for the whole extension.
 0.1.1   2016.11.27  N: command scripts rc format for NAS4Free 11.x compatibility
                     N: add Swedish translation
                     N: add Ukrainian translation
