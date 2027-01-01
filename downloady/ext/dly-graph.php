@@ -5,8 +5,8 @@
     Copyright (c) 2014 - 2016 Andreas Schmidhuber
     All rights reserved.
 
-	Portions of NAS4Free (http://www.nas4free.org).
-	Copyright (c) 2012-2016 The NAS4Free Project <info@nas4free.org>.
+	Portions of XigmaNAS® (https://www.xigmanas.com).
+	Copyright © 2018-2026 XigmaNAS® <info@xigmanas.com>.
 	All rights reserved.
 
 	Portions of freenas (http://www.freenas.org).
@@ -35,10 +35,10 @@
 
 	The views and conclusions contained in the software and documentation are those
 	of the authors and should not be interpreted as representing official policies,
-	either expressed or implied, of the NAS4Free Project.
+	either expressed or implied, of the XigmaNAS Project.
 */
-require("auth.inc");
-require("guiconfig.inc");
+require_once 'auth.inc';
+require_once 'guiconfig.inc';
 
 header("Content-type: image/svg+xml");
 
