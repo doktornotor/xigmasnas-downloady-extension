@@ -29,19 +29,20 @@
     of the authors and should not be interpreted as representing official policies,
     either expressed or implied, of the FreeBSD Project.
  */
-require("auth.inc");
-require("guiconfig.inc");
+require_once 'auth.inc';
+require_once 'guiconfig.inc';
+require_once 'util.inc';
 
-bindtextdomain("nas4free", "/usr/local/share/locale-dly");
+bindtextdomain("xigmanas", "/usr/local/share/locale-dly");
 $pgtitle = array(gettext("Extensions"), gettext("Downloady")." ".$config['downloady']['version'], gettext("Maintenance"));
 
 if (is_file("{$config['downloady']['rootfolder']}log/oneload")) { require_once("{$config['downloady']['rootfolder']}log/oneload"); }
 
-$return_val = mwexec("fetch -o {$config['downloady']['rootfolder']}version_server.txt https://raw.github.com/crestAT/nas4free-downloady/master/downloady/version.txt", false);
+$return_val = mwexec("fetch -o {$config['downloady']['rootfolder']}version_server.txt https://raw.githubusercontent.com/doktornotor/xigmasnas-downloady-extension/refs/heads/master/downloady/version.txt", false);
 if ($return_val == 0) {
     $server_version = exec("cat {$config['downloady']['rootfolder']}version_server.txt");
     if ($server_version != $config['downloady']['version']) { $savemsg = sprintf(gettext("New extension version %s available, push '%s' button to install the new version!"), $server_version, gettext("Update Extension")); }
-    mwexec("fetch -o {$config['downloady']['rootfolder']}release_notes.txt https://raw.github.com/crestAT/nas4free-downloady/master/downloady/release_notes.txt", false);
+    mwexec("fetch -o {$config['downloady']['rootfolder']}release_notes.txt https://raw.githubusercontent.com/doktornotor/xigmasnas-downloady-extension/refs/heads/master/downloady/release_notes.txt", false);
 }
 else { $server_version = gettext("Unable to retrieve version from server!"); }
 
@@ -118,8 +119,8 @@ if (isset($_POST['ext_remove']) && $_POST['ext_remove']) {
     }
 // remove extension pages
 	mwexec ("rm -rf /usr/local/www/ext/downloady");
-	mwexec ("rm -rf /usr/local/www/downloady.php");
-	mwexec ("rm -rf /usr/local/www/dly-*");
+	mwexec ("rm -f /usr/local/www/downloady.php");
+	mwexec ("rm -f /usr/local/www/dly-*");
     mwexec("rmdir -p /usr/local/www/ext");    // to prevent empty extensions menu entry in top GUI menu if there are no other extensions installed
 // unlink created links
     if (is_link("/usr/local/share/locale-dly")) unlink("/usr/local/share/locale-dly");
@@ -130,16 +131,16 @@ if (isset($_POST['ext_remove']) && $_POST['ext_remove']) {
 
 if (isset($_POST['ext_update']) && $_POST['ext_update']) {
 // download installer & install
-    $return_val = mwexec("fetch -vo {$config['downloady']['rootfolder']}downloady-install.php 'https://raw.github.com/crestAT/nas4free-downloady/master/downloady/downloady-install.php'", true);
+    $return_val = mwexec("fetch -vo {$config['downloady']['rootfolder']}downloady-install.php 'https://raw.githubusercontent.com/doktornotor/xigmasnas-downloady-extension/refs/heads/master/downloady/downloady-install.php'", true);
     if ($return_val == 0) {
         require_once("{$config['downloady']['rootfolder']}downloady-install.php"); 
         header("Refresh:8");;
     }
     else { $input_errors[] = sprintf(gettext("Installation file %s not found, installation aborted!"), "{$config['downloady']['rootfolder']}downloady-install.php"); }
 }
-bindtextdomain("nas4free", "/usr/local/share/locale");                  // to get the right main menu language
+bindtextdomain("xigmanas", "/usr/local/share/locale");	// to get the right main menu language
 include("fbegin.inc");
-bindtextdomain("nas4free", "/usr/local/share/locale-dly"); ?>
+bindtextdomain("xigmanas", "/usr/local/share/locale-dly"); ?>
 <!-- The Spinner Elements -->
 <?php include("ext/downloady/spinner.inc");?>
 <script src="ext/downloady/spin.min.js"></script>
@@ -170,7 +171,7 @@ bindtextdomain("nas4free", "/usr/local/share/locale-dly"); ?>
 			<?php html_separator();?>
         </table>
         <div id="update_remarks">
-            <?php html_remark("note_remove", gettext("Note"), sprintf(gettext("Removing %s integration from NAS4Free will leave the installation folder untouched - remove the files using Windows Explorer, FTP or some other tool of your choice. <br /><b>Please note: this page will no longer be available.</b> You'll have to re-run %s extension installation to get it back on your NAS4Free."), gettext("Downloady"), gettext("Downloady")));?>
+            <?php html_remark("note_remove", gettext("Note"), sprintf(gettext("Removing %s integration from XigmaNAS will leave the installation folder untouched - remove the files using Windows Explorer, FTP or some other tool of your choice. <br /><b>Please note: this page will no longer be available.</b> You'll have to re-run %s extension installation to get it back on your XigmaNAS."), gettext("Downloady"), gettext("Downloady")));?>
             <br />
             <input id="ext_update" name="ext_update" type="submit" class="formbtn" value="<?=gettext("Update Extension");?>" onclick="return confirm('<?=gettext("The selected operation will be completed. Please do not click any other buttons!");?>')" />
             <input id="ext_remove" name="ext_remove" type="submit" class="formbtn" value="<?=gettext("Remove Extension");?>" onclick="return confirm('<?=gettext("Do you really want to remove the extension from the system?");?>')" />
