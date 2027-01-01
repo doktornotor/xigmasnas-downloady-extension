@@ -29,28 +29,28 @@
     of the authors and should not be interpreted as representing official policies,
     either expressed or implied, of the FreeBSD Project.
 */
-require("dly-files.inc");
+require_once 'dly-files.inc';
 
 if (isset($_GET['log'])) $log = $_GET['log'];
 if (isset($_POST['log'])) $log = $_POST['log'];
 if (empty($log)) $log = 0;
 
-bindtextdomain("nas4free", "/usr/local/share/locale-dly");
+bindtextdomain("xigmanas", "/usr/local/share/locale-dly");
 $pgtitle = array(gettext("Extensions"), gettext("Downloady")." ".$config['downloady']['version'], gettext("Files"));
 $pgperm['allowuser'] = TRUE;
 
 $test_filename = "{$config['downloady']['rootfolder']}version_server.txt";
 if (!is_file($test_filename) || filemtime($test_filename) < time() - 86400) {	// test if file exists or is older than 24 hours
-	$return_val = mwexec("fetch -o {$test_filename} https://raw.github.com/crestAT/nas4free-downloady/master/downloady/version.txt", false);
+	$return_val = mwexec("fetch -o {$test_filename} https://raw.githubusercontent.com/doktornotor/xigmasnas-downloady-extension/refs/heads/master/downloady/version.txt", false);
 	if ($return_val == 0) {
 	    $server_version = exec("cat {$test_filename}");
 	    if ($server_version != $config['downloady']['version']) { $savemsg = sprintf(gettext("New extension version %s available, push '%s' button to install the new version!"), $server_version, gettext("Update Extension")); }
 	}
 }	//EOversion-check
 
-bindtextdomain("nas4free", "/usr/local/share/locale");                  // to get the right main menu language
+bindtextdomain("xigmanas", "/usr/local/share/locale");	// to get the right main menu language
 include("fbegin.inc");
-bindtextdomain("nas4free", "/usr/local/share/locale-dly"); ?>
+bindtextdomain("xigmanas", "/usr/local/share/locale-dly"); ?>
 <script type="text/javascript">
 <!--
 function log_change() {
