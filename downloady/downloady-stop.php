@@ -29,12 +29,22 @@
     of the authors and should not be interpreted as representing official policies,
     either expressed or implied, of the FreeBSD Project.
 */
-require_once("config.inc");
+require_once 'util.inc';
+require_once __DIR__ . '/ext/downloady.php';
 
 $extension_dir = "/usr/local/www";
-require_once("{$extension_dir}/downloady.php");
 
-if (is_link("/usr/local/share/locale-dly")) { mwexec("unlink /usr/local/share/locale-dly", true); }     // remove link to languages
+// remove wwwroot links
+foreach (glob(__DIR__ . '/ext/*.{inc,php}', \GLOB_BRACE) as $a_file) {
+    $a_link = "{$extension_dir}/" . basename($a_file);
+    if (is_link("{$a_link}")):
+        unlink("{$a_link}");
+    endif;
+}
+
+if (is_link("/usr/local/www/ext/downloady")) unlink("/usr/local/www/ext/downloady");
+if (is_link("/usr/local/share/locale-dly")) unlink("/usr/local/share/locale-dly");
+if (is_link("/usr/local/bin/wget")) unlink("/usr/local/bin/wget");
 
 $d = new downloady($dest, $ratelimit);
 $d->StopAll();
