@@ -147,7 +147,7 @@ bindtextdomain("xigmanas", "/usr/local/share/locale-dly"); ?>
             <body onload="LoadAll();">
 
     		<form enctype="application/x-form-urlencoded" method="POST" name="download">
-    			<textarea name="url" style="width: 100%; font-size: 9pt;" COLS="50" ROWS="2"  type="text" placeholder="<?="<".gettext("Enter URL(s) here").">";?>"></textarea>
+    			<textarea name="url" style="width: 100%; font-size: 9pt;" cols="50" rows="10"  type="text" placeholder="<?="<".gettext("Enter URL(s) here").">";?>"></textarea>
                 <br /><br />
     		<table style="width: 100%; white-space: nowrap; border-collapse: collapse;">
                 <tr>
