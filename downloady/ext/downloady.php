@@ -110,7 +110,7 @@ class downloady {
 				break;
 			case 'is_running':
 				$pid = $this->GetStats('pid', $sid, $cache);
-				$res = intval(mwexec("ps axo pid,command | grep -v grep | grep {$pid} | grep -c wget"));
+				$res = intval(mwexec2("ps axo pid,command | grep -v grep | grep {$pid} | grep -c wget"));
 				break;
 			}
 		return($this->stats_cache[$what.$sid] = $res);
