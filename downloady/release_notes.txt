@@ -1,4 +1,7 @@
 ﻿Version Date        Description
+0.2.1   2027.01.02  C: Remove Rapidshare support.
+                    F: Do not use backticks. Switch wget User-Agent to Chrome/FreeBSD.
+
 0.2.0   2027.01.02  C: Remove support for obsolete arches (x86, RPi)
                     C: Replace the bundled wget binary with wget-1.25.0_1 from FreeBSD 14.5
                     C: Updates obsolete NAS4Free references to XigmaNAS
