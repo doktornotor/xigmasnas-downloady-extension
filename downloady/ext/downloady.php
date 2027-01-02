@@ -58,9 +58,6 @@ class downloady {
 	// Extra options to Wget go here. man wget for details.
 	// @A001: Turn off internationalized URI (IRI) support
 	var $wgetoptions = '--no-iri --continue --user-agent="Mozilla/5.0 (X11; FreeBSD amd64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36" --tries="10" --random-wait --waitretry="10"'; //--limit-rate="25k"
-	// XXX: could have never possibly worked with random hardcoded location which cannot be configured
-	// var $rsoptions = '--load-cookies /mnt/DATA/TEST/ftp/cookies';
-	var $rsoptions = '';
 
 	var $stats_cache = Array();
 
@@ -116,10 +113,9 @@ class downloady {
 		return($this->stats_cache[$what.$sid] = $res);
 	}
 
-	function AddURL($url, $rs = false, $pause = false) {
+	function AddURL($url, $pause = false) {
 		$url = trim($url);
         $download_url = $url;
-//		$sid = md5($url);                                               //@A use the file name as id
         list($file, $rest) = explode("?r=", $url, 2);                   //@A get rid of redirection data
         $url = $file;
 		$sid = basename($url);
@@ -127,12 +123,6 @@ class downloady {
 		$urlfile = "{$this->tmpdir}/{$sid}.url";
 		$statfile = "{$this->tmpdir}/{$sid}.stat";
 		$pidfile = "{$this->tmpdir}/{$sid}.pid";
-		
-		if($rs){
-			$this->wgetoptions = "{$this->wgetoptions} {$this->rsoptions}";
-			$rsfile = "{$this->tmpdir}/{$sid}.rs";
-			my_file_put_contents($rsfile, $rs, false);
-		}
 		
 		my_file_put_contents($urlfile, $download_url);
 		my_file_put_contents($this->logfile, $url, true);
@@ -172,7 +162,7 @@ class downloady {
 		$details = $this->GetDetails($sid);
 		if($details['done'] && file_exists($details['savefile'])) return(false);		
 		
-		return($this->AddURL($details['url'],$this->GetRapidShare($sid),false));
+		return($this->AddURL($details['url'], false));
 	}
 
 	function StartAll() {
@@ -223,22 +213,6 @@ class downloady {
 		return("{$this->tmpdir}/{$sid}.stat");
 	}
 	
-	function GetRapidShare($sid){
-		$statfile = "{$this->tmpdir}/{$sid}.rs";
-		if(!@is_file($statfile)) return(false);
-				
-		$fp = fopen($statfile, 'rb');
-		$rs = false;
-
-		if(!feof($fp)) {
-			$line = fgets($fp, 2048);
-			if(preg_match("/^1/i",$line)){
-				$rs=true;
-			}
-		}
-		return $rs;
-	}
-
 	function GetDetails($sid, $verbose = false) {
 		$statfile = "{$this->tmpdir}/{$sid}.stat";
 		if(!@is_file($statfile)) return(false);
