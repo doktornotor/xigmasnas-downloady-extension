@@ -30,7 +30,7 @@
     either expressed or implied, of the FreeBSD Project.
 */
 // extension version
-$v = "v0.2.0";
+$v = "v0.2.1";
 $appname = "Downloady";
 $config_appname = "downloady";
 
