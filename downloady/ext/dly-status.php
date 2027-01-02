@@ -29,11 +29,11 @@
     of the authors and should not be interpreted as representing official policies,
     either expressed or implied, of the FreeBSD Project.
 */
-require_once("config.inc");
+require_once 'config.inc';
 if (!isset($config['downloady']['enable'])) header("Location:dly-config.php");
 
-require_once("auth.inc");
-require_once("downloady.php");
+require_once 'auth.inc';
+require_once 'downloady.php';
 
 bindtextdomain("xigmanas", "/usr/local/share/locale-dly");
 $pgtitle = array(gettext("Extensions"), gettext("Downloady")." ".$config['downloady']['version']);
@@ -89,7 +89,6 @@ if (isset($_POST['remove_delete']) && $_POST['remove_delete']) {
 
 if (isset($_POST['download']) && $_POST['download']) {
     $url = (isset($_REQUEST['url'])? $_REQUEST['url'] : NULL);
-    $rs = (isset($_REQUEST['rapidshare'])? true : false);
     $pause = (isset($_REQUEST['pause'])? true : false);
     if($url) {
         $urls = explode("\n", $url);
@@ -100,7 +99,7 @@ if (isset($_POST['download']) && $_POST['download']) {
             	case "https":
             	case "ftp":
                     $d = new downloady($dest, $ratelimit);
-            		$d->AddURL($urls[$i], $rs, $pause);
+            		$d->AddURL($urls[$i], $pause);
                     list($file, $rest) = explode("?r=", basename($urls[$i]), 2);                           // get rid of redirection data
                     $clean_url = $file;
                 	$savemsg .= gettext('File').": ".$clean_url." ".gettext('added.')."<br />";
