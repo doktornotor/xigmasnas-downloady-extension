@@ -29,7 +29,8 @@
     of the authors and should not be interpreted as representing official policies,
     either expressed or implied, of the FreeBSD Project.
 */
-require_once("guiconfig.inc");
+require_once 'guiconfig.inc';
+require_once 'util.inc';
 
 // download rate in bytes/s, use of 'k' and 'M' postfix is possible
 $dest = $config['downloady']['storage_path'];
@@ -55,9 +56,11 @@ class downloady {
 	var $wget = '/usr/local/bin/wget';
 
 	// Extra options to Wget go here. man wget for details.
-	// @A001: add --no-iri, damit alle Ausgaben angezeigt werden
-	var $wgetoptions = '--no-iri --continue --user-agent="MyBrowse/1.1 (GS/OS 6.0.5; AppleIIgs)" --tries="10" --random-wait --waitretry="10"'; //--limit-rate="25k"
-	var $rsoptions = '--load-cookies /mnt/DATA/TEST/ftp/cookies';
+	// @A001: Turn off internationalized URI (IRI) support
+	var $wgetoptions = '--no-iri --continue --user-agent="Mozilla/5.0 (X11; FreeBSD amd64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36" --tries="10" --random-wait --waitretry="10"'; //--limit-rate="25k"
+	// XXX: could have never possibly worked with random hardcoded location which cannot be configured
+	// var $rsoptions = '--load-cookies /mnt/DATA/TEST/ftp/cookies';
+	var $rsoptions = '';
 
 	var $stats_cache = Array();
 
@@ -107,7 +110,7 @@ class downloady {
 				break;
 			case 'is_running':
 				$pid = $this->GetStats('pid', $sid, $cache);
-				$res = intval(`ps axopid,command |grep -v grep |grep {$pid} |grep -c wget`);
+				$res = intval(mwexec("ps axo pid,command | grep -v grep | grep {$pid} | grep -c wget"));
 				break;
 			}
 		return($this->stats_cache[$what.$sid] = $res);
